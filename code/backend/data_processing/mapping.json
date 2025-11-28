@@ -1,0 +1,419 @@
+{
+  "test_name_mapping": {
+    "Test TX_BR : SMHz  1-DH5": "TX_BDR  2480 1DH5",
+    "Test TX_EDR : 2402MHz  3-DH5 PRBS": "TX_EDR  2402 3DH5",
+    "Test TX_BLE :  2402MHz  LE 1M PRBS": "TX_LE  2402 1LE",
+    "Test TX_BLE :  2480MHz  LE 1M PRBS": "TX_LE  2480 1LE",
+    "Test RX_BR :  2480MHz  1-DH5 PRBS": "RX_BDR  2480 1DH5",
+    "Test RX_EDR :2402 3-DH5 PRBS": "RX_EDR  2402 3DH5",
+    "Test RX_BLE : 2442MHZ  LE 1M PRBS": "",
+    "Test TX_2G_1 : 2412MHz_MCS0 HT_MF BW-20 (mode 802.11n) ANT1 ANT2": "TX_ 2412 MCS0_BW-20 ANT2",
+    "Test TX_2G_2 : 2437MHz_MCS7 HT_MF BW-20 (mode 802.11n) ANT1 ANT2": [
+      "TX_ 2437 MCS7_BW-20 ANT1",
+      "TX_ 2437 MCS7_BW-20 ANT2"
+    ],
+    "Test TX_2G_2 : 2462MHz_MCS7 HT_MF BW-20 (mode 802.11n) ANT1 ANT2": [
+      "TX_ 2462 MCS7_BW-20 ANT1",
+      "TX_ 2462 MCS7_BW-20 ANT2"
+    ],
+    "Test TX_2G_3 :  2472_MCS9 HE_SU BW-20 ANT1 ANT2": [
+      "TX_ 2472 MCS9_BW-20 ANT1",
+      "TX_ 2472 MCS9_BW-20 ANT2"
+    ],
+    "Test RX_2G_1 : 2412MHz  MCS0 HT_MF BW-20 ANT1 ANT2": [
+      "RX_2412 MCS0_BW-20 ANT1",
+      "RX_2412 MCS0_BW-20 ANT2"
+    ],
+    "Test RX_2G_2 : 2437MHz  MCS7 HT_MF BW-20 ANT1 ANT2": [
+      "RX_2437 MCS7_BW-40 ANT1",
+      "RX_2437 MCS7_BW-40 ANT2"
+    ],
+    "Test RX_2G_3 : 2472_MCS9 HE_SU BW-20  ANT1 ANT2": [
+      "RX_2472 MCS9_BW-20 ANT1",
+      "RX_2472 MCS9_BW-20 ANT2"
+    ],
+    "Test TX_5G_1 : 5180_MCS0 VHT BW-20  (mode 802.11ac) ANT1 ANT2": [
+      "TX_ 5180 MCS0_BW-20 ANT1",
+      "TX_ 5180 MCS0_BW-20 ANT2"
+    ],
+    "Test TX_5G_2 : 5230_MCS9 VHT BW-40  (mode 802.11ac) ANT1 ANT2": [
+      "TX_ 5230 MCS9_BW-40 ANT1",
+      "TX_ 5230 MCS9_BW-40 ANT2"
+    ],
+    "Test TX_5G_3 : 5530_MCS0 HE_SU BW-80 (mode 802.11ac) ANT1 ANT2": [
+      "TX_ 5530 MCS0_BW-80 ANT1",
+      "TX_ 5530 MCS0_BW-80 ANT2"
+    ],
+    "Test TX_5G_3 : 5690_MCS0 HE_SU BW-80 (mode 802.11ac) ANT1 ANT2": [
+      "TX_ 5690 MCS0_BW-80 ANT1",
+      "TX_ 5690 MCS0_BW-80 ANT2"
+    ],
+    "Test TX_5G_4 : 5290_ MCS11 HE_SU BW-80 (mode 802.11ac) ANT1 ANT2": [
+      "TX_ 5290 MCS11_BW-80 ANT1",
+      "TX_ 5290 MCS11_BW-80 ANT2"
+    ],
+    "Test TX_5G_4 : 5530_ MCS11 HE_SU BW-80 (mode 802.11ac) ANT1 ANT2": [
+      "TX_ 5530 MCS11_BW-80 ANT1",
+      "TX_ 5530 MCS11_BW-80 ANT2"
+    ],
+    "Test TX_5G_4 : 5690_ MCS11 HE_SU BW-80 (mode 802.11ac) ANT1 ANT2": [
+      "TX_ 5690 MCS11_BW-80 ANT1",
+      "TX_ 5690 MCS11_BW-80 ANT2"
+    ],
+    "Test TX_5G_4 : 5775_MCS11 HE_SU BW-80  (mode 802.11ac)ANT1 ANT2": [
+      "TX_ 5775 MCS11_BW-80 ANT1",
+      "TX_ 5775 MCS11_BW-80 ANT2"
+    ],
+    "Test RX_5G_1 : 5180_MCS0  VHT BW-20  (mode 802.11ax) ANT1 ANT2": [
+      "RX_5180 MCS0_BW-20 ANT1",
+      "RX_5180 MCS0_BW-20 ANT2"
+    ],
+    "Test RX_5G_1 : 5500_MCS0  VHT BW-20  (mode 802.11ax) ANT1 ANT2": [
+      "RX_5500 MCS0_BW-20 ANT1",
+      "RX_5500 MCS0_BW-20 ANT2"
+    ],
+    "Test RX_5G_1 : 5700 MCS0 VHT BW-20  (mode 802.11ax) ANT1 ANT2": [
+      "RX_5700 MCS0_BW-20 ANT1",
+      "RX_5700 MCS0_BW-20 ANT2"
+    ],
+    "Test RX_5G_1 : 5825_MCS0  VHT BW-20  (mode 802.11ax) ANT1 ANT2": [
+      "RX_5825 MCS0_BW-20 ANT1",
+      "RX_5825 MCS0_BW-20 ANT2"
+    ],
+    "Test RX_5G_1 : 5210_MCS11 HE_SU BW-80  (mode 802.11ax) ANT1 ANT2": [
+      "RX_5210 MCS11_BW-80 ANT1",
+      "RX_5210 MCS11_BW-80 ANT2"
+    ],
+    "Test RX_5G_2: 5530_MCS11 HE_SU BW-80  (mode 802.11ax) ANT1 ANT2": [
+      "RX_5530 MCS11_BW-80 ANT1",
+      "RX_5530 MCS11_BW-80 ANT2"
+    ],
+    "Test RX_5G_2: 5775_MCS11 HE_SU BW-80  (mode 802.11ax) ANT1 ANT2": "RX_5775 MCS11_BW-80 ANT1",
+    "Test TX_BR : MHz  1-DH5 PRBS": "TX_BDR  2402 1DH5"
+  },
+  "measurement_mapping": {
+    "TX_BDR  2402 1DH5": {
+      "Frequency drift": "FREQ_DRIFT",
+      "Max drift rate": "MAX_FREQ_DRIFT_RATE",
+      "Frequency deviation df2": "DELTA_F2_MAX",
+      "Power": "POWER_AVERAGE_DBM"
+    },
+    "TX_BDR  2480 1DH5": {
+      "Power": "POWER_AVERAGE_DBM",
+      "Frequency drift": "FREQ_DRIFT",
+      "Max drift rate": "MAX_FREQ_DRIFT_RATE",
+      "Frequency deviation df2": "DELTA_F2_MAX"
+    },
+    "TX_EDR  2402 3DH5": {
+      "Power": "POWER_AVERAGE_DBM",
+      "Frequency stability w0+wi": [
+        "EDR_EXTREME_OMEGA_I0",
+        "EDR_OMEGA_I"
+      ]
+    },
+    "TX_LE  2402 1LE": {
+      "Power": "POWER_AVERAGE_DBM",
+      "Frequency drift": "",
+      "Max drift rate": "",
+      "Frequency deviation df2": " DELTA_F2_MAX"
+    },
+    "TX_LE  2480 1LE": {
+      "Power": "POWER_AVERAGE_DBM",
+      "Frequency drift": "",
+      "Max drift rate": "",
+      "Frequency deviation df2": " DELTA_F2_MAX"
+    },
+    "RX_BDR  2480 1DH5": {
+      "BER at RX Power dBm": "BER"
+    },
+    "RX_EDR  2402 3DH5": {
+      "BER at RX Power dBm": "BER"
+    },
+    "TX_ 2412 MCS0_BW-20 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO_LEAKAGE": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 2437 MCS7_BW-20 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO_LEAKAGE": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 2437 MCS7_BW-20 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO_LEAKAGE": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 2462 MCS7_BW-20 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO_LEAKAGE": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 2462 MCS7_BW-20 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO_LEAKAGE": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 2472 MCS9_BW-20 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO_LEAKAGE": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 2472 MCS9_BW-20 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO_LEAKAGE": "LO_LEAKAGE_VSA1"
+    },
+    "RX_2412 MCS0_BW-20 ANT1": {
+      "PER at RX Power dBm": "PER"
+    },
+    "RX_2412 MCS0_BW-20 ANT2": {
+      "PER at RX Power dBm": "PER"
+    },
+    "RX_2437 MCS7_BW-40 ANT1": {
+      "PER at RX Power dBm": "PER"
+    },
+    "RX_2437 MCS7_BW-40 ANT2": {
+      "PER at RX Power dBm": "PER"
+    },
+    "RX_2472 MCS9_BW-20 ANT1": {
+      "PER at RX Power dBm": "PER"
+    },
+    "RX_2472 MCS9_BW-20 ANT2": {
+      "PER at RX Power dBm": "PER"
+    },
+    "TX_ 5180 MCS0_BW-20 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "Mask": "",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5180 MCS0_BW-20 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5230 MCS9_BW-40 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5230 MCS9_BW-40 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5530 MCS0_BW-80 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5530 MCS0_BW-80 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5690 MCS0_BW-80 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5690 MCS0_BW-80 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5290 MCS11_BW-80 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5290 MCS11_BW-80 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5530 MCS11_BW-80 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage ": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5530 MCS11_BW-80 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5690 MCS11_BW-80 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5690 MCS11_BW-80 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5775 MCS11_BW-80 ANT1": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "TX_ 5775 MCS11_BW-80 ANT2": {
+      "Power": "POWER_AVG_DBM",
+      "EVM": [
+        "EVM_DB_ALL",
+        "EVM_DB_AVG_S1"
+      ],
+      "Mask": "",
+      "Frequency tolerance": "FREQ_ERROR_AVG",
+      "LO Leakage": "LO_LEAKAGE_VSA1"
+    },
+    "RX_5180 MCS0_BW-20 ANT1": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5180 MCS0_BW-20 ANT2": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5500 MCS0_BW-20 ANT1": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5700 MCS0_BW-20 ANT1": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5700 MCS0_BW-20 ANT2": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5825 MCS0_BW-20 ANT1": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5825 MCS0_BW-20 ANT2": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5210 MCS11_BW-80 ANT1": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5210 MCS11_BW-80 ANT2": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5530 MCS11_BW-80 ANT1": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5530 MCS11_BW-80 ANT2": {
+      "PER RX Power dBm": "PER"
+    },
+    "RX_5775 MCS11_BW-80 ANT1": {
+      "PER RX Power dBm": "PER"
+    },
+    "aaaaaaaa": {
+      "PER at RX Power dBm": "55"
+    }
+  }
+}
+
+
+
+
+
+

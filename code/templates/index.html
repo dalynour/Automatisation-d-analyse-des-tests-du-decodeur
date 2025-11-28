@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse automatique des fichiers de test</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .logo i {
+            color: white;
+            font-size: 32px;
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 50px;
+        }
+
+        .upload-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .upload-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .excel-icon {
+            color: #217346;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .file-type-text {
+            color: #6c757d;
+            font-weight: 400;
+            font-size: 1rem;
+        }
+
+        .card-title i {
+            margin-right: 12px;
+            color: #667eea;
+            font-size: 1.4rem;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .section-icon i {
+            color: white !important;
+            font-size: 1.2rem !important;
+            margin: 0 !important;
+        }
+
+        .document-icon {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-right: 15px;
+        }
+
+        .chart-icon {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-right: 15px;
+        }
+
+        .upload-zone {
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 50px 30px;
+            text-align: center;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-zone:hover {
+            border-color: #667eea;
+            background: #f1f3ff;
+        }
+
+        .upload-zone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .upload-zone:hover::before {
+            left: 100%;
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: #adb5bd;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .upload-zone:hover .upload-icon {
+            color: #667eea;
+        }
+
+        .upload-arrow {
+            display: inline-block;
+            margin-right: 8px;
+            color: #6c757d;
+        }
+
+        .upload-zone:hover .upload-icon {
+            color: #667eea;
+        }
+
+        .upload-text {
+            color: #6c757d;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .analyze-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analyze-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .analyze-btn:hover::before {
+            left: 100%;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .analyze-btn i {
+            margin-right: 10px;
+        }
+
+        /* STYLES AMÉLIORÉS POUR LES RÉSULTATS */
+        .results-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .results-icon-container {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .results-icon-container i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .results-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0;
+            color: #495057;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .results-subtitle {
+            font-size: 1rem;
+            color: #6c757d;
+            margin: 5px 0 0 0;
+            font-weight: 400;
+        }
+
+        .table-container {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .modern-table th {
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modern-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f2f5;
+            transition: background-color 0.2s ease;
+        }
+
+        .test-header-row td {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-weight: 700;
+            color: #495057;
+            font-size: 1.05rem;
+            border-top: 3px solid #667eea;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .subtest-row td {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            font-weight: 600;
+            font-style: italic;
+            color: #6c757d;
+            border-left: 4px solid #17a2b8;
+            font-size: 0.95rem;
+        }
+
+        .measure-row:hover {
+            background: linear-gradient(135deg, #f1f8ff 0%, #e3f2fd 100%);
+            transform: translateX(2px);
+        }
+
+        .measure-row td:first-child {
+            position: relative;
+        }
+
+        .measure-row td:first-child::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .measure-row:hover td:first-child::before {
+            opacity: 1;
+        }
+
+        /* Badges de statut améliorés */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-ok {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-ok::before {
+            content: '✓';
+            font-weight: bold;
+        }
+
+        .status-warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .status-warning::before {
+            content: '⚠';
+        }
+
+        .status-error {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-error::before {
+            content: '✗';
+            font-weight: bold;
+        }
+
+        /* Cellules de valeurs avec mise en évidence */
+        .value-cell {
+            font-weight: 600;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #f8f9fa 100%);
+            color: #495057;
+            text-align: center;
+        }
+
+        .unit-text {
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        /* Alert améliorée */
+        .alert {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2);
+            margin-top: 30px;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 1px solid #bbdefb;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.1);
+        }
+
+        .info-title {
+            color: #1976d2;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-icon {
+            width: 20px;
+            height: 20px;
+            background: #1976d2;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+        }
+
+        .info-icon i {
+            color: white;
+            font-size: 10px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .info-list li {
+            color: #424242;
+            margin-bottom: 8px;
+            padding-left: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+         /* STYLES AMÉLIORÉS POUR LES SELECT */
+        .filters {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f2f5;
+        }
+
+        .filter-group {
+            position: relative;
+        }
+
+        .filter-label {
+            display: block;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-label i {
+            margin-right: 8px;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+
+        .modern-select {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95rem;
+            color: #495057;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .modern-select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), 0 4px 15px rgba(102, 126, 234, 0.15);
+            background: #fafbff;
+        }
+
+        .modern-select:hover {
+            border-color: #c3cfe2;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .modern-select option {
+            padding: 8px 12px;
+            background: white;
+            color: #495057;
+            border-radius: 4px;
+            margin: 2px 0;
+            font-weight: 500;
+        }
+
+        .modern-select option:hover {
+            background: linear-gradient(135deg, #f1f3ff 0%, #e3f2fd 100%);
+        }
+
+        .modern-select option:checked {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        .filter-hint {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 6px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-hint i {
+            margin-right: 5px;
+            font-size: 0.8rem;
+            color: #17a2b8;
+        }
+
+        /* Container des filtres responsive */
+        .filters-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .filters-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .modern-select {
+                min-height: 120px;
+            }
+        }
+
+        /* Badge de comptage des sélections */
+        .selection-count {
+            position: absolute;
+            top: -5px;
+            right: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .selection-count.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+
+        .footer {
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 50px;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            0% { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* Responsive amélioré */
+        @media (max-width: 768px) {
+            .main-container {
+                max-width: 100%;
+                padding: 20px 15px;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .upload-card, .results-section {
+                padding: 25px;
+            }
+            
+            .upload-zone {
+                padding: 30px 20px;
+            }
+            
+            .analyze-btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .table-container {
+                padding: 15px;
+            }
+            
+            .modern-table {
+                font-size: 0.85rem;
+            }
+            
+            .modern-table th,
+            .modern-table td {
+                padding: 8px;
+            }
+            
+            .results-title {
+                font-size: 1.5rem;
+            }
+            
+            .results-icon-container {
+                width: 40px;
+                height: 40px;
+                margin-right: 15px;
+            }
+        }
+
+        /* Amélioration de l'accessibilité */
+        .modern-table tr:focus-within {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        .status-badge:focus {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        /* Effet de loading pour les boutons */
+        .analyze-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .analyze-btn:disabled::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            margin-left: 10px;
+            border: 2px solid transparent;
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+}
+
+/* Boutons secondaires */
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.2);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 10px;
+}
+
+.btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-secondary:hover::before {
+    left: 100%;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 117, 125, 0.3);
+}
+
+/* Boutons de filtre d'état */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.btn-filter {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.btn-filter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.btn-filter:hover::before {
+    left: 100%;
+}
+
+.btn-filter:hover {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #f1f3ff 0%, #e3f2fd 100%);
+    color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+}
+
+.btn-filter.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Boutons d'ajout de synonyme (petits boutons inline) */
+.btn-add-synonym {
+    background: linear-gradient(135deg, #22a1a3 0%, #5fc8c9 100%);
+    border: none;
+    border-radius: 15px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.2);
+    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-add-synonym:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Conteneur de formulaire de synonyme */
+.form-synonyme {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-synonyme input[type="text"] {
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    color: #495057;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+    min-width: 200px;
+}
+
+.form-synonyme input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background: #fafbff;
+}
+
+/* Styles pour les inputs de formulaire d'ajout de test */
+.test-form-container {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border: 2px solid #ffeaa7;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 10px 0;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.1);
+}
+
+.test-form-container input[type="text"] {
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    color: #495057;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.test-form-container input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background: #fafbff;
+}
+
+.test-form-container label {
+    display: block;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+/* Messages de confirmation */
+.msg {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 1px solid #c3e6cb;
+    border-radius: 15px;
+    color: #155724;
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.msg.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.msg::before {
+    content: '✓';
+    font-weight: bold;
+}
+
+/* Responsive pour les boutons de filtre */
+@media (max-width: 768px) {
+    .filter-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-filter {
+        text-align: center;
+        border-radius: 10px;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    .form-synonyme {
+        padding: 10px;
+    }
+    
+    .form-synonyme input[type="text"] {
+        width: 100%;
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+}
+    </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- Header -->
+    <div class="logo-container fade-in-up">
+      <div class="logo">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <h1 class="main-title">Analyse automatique <span style="color: #6c757d;">des fichiers de test</span></h1>
+      <p class="subtitle">Uploadez vos fichiers Excel pour une analyse complète et automatisée</p>
+    </div>
+
+    <!-- Formulaire unique -->
+    <form action="/" method="POST" enctype="multipart/form-data">
+      <!-- Cahier des charges -->
+      <div class="card upload-card fade-in-up delay-1">
+        <h3 class="card-title">
+          <div class="section-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          Cahier des charges (Excel)
+          <i class="fas fa-file-excel excel-icon"></i>
+        </h3>
+        <div class="upload-zone" onclick="document.getElementById('cahier-input').click()">
+          <div class="upload-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="upload-text">
+            <span class="upload-arrow">↑</span>
+            Cliquez pour sélectionner le cahier des charges
+          </div>
+          <input type="file" id="cahier-input" name="cahier_charges" accept=".xlsx,.xls" style="display:none;" required>
+        </div>
+      </div>
+
+      <!-- Fichier de mesures -->
+      <div class="card upload-card fade-in-up delay-2">
+        <h3 class="card-title">
+          <div class="section-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          Fichier de mesures (Excel)
+          <i class="fas fa-file-excel excel-icon"></i>
+        </h3>
+        <div class="upload-zone" onclick="document.getElementById('mesures-input').click()">
+          <div class="upload-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div class="upload-text">
+            <span class="upload-arrow">↑</span>
+            Cliquez pour sélectionner le fichier de mesures
+          </div>
+          <input type="file" id="mesures-input" name="mesures" accept=".xlsx,.xls" style="display:none;" required>
+        </div>
+      </div>
+
+      <!-- Bouton d'analyse -->
+      <button type="submit" class="analyze-btn fade-in-up delay-3">
+        <i class="fas fa-bolt"></i>
+        Analyser les résultats
+      </button>
+
+      <!-- Affichage des erreurs -->
+      {% if erreur %}
+      <div class="alert alert-danger fade-in-up">
+        <i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i>
+        {{ erreur }}
+      </div>
+      {% endif %}
+
+      <!-- SECTION RÉSULTATS AMÉLIORÉE -->
+      {% if data %}
+      <div class="results-section fade-in-up">
+        <div class="results-header">
+          <div class="results-icon-container">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div>
+            <h2 class="results-title">Résultats d'analyse</h2>
+            <p class="results-subtitle">Détails complets des tests et mesures effectués</p>
+          </div>
+        </div>
+        <!-- Filtres de sélection -->
+        <div class="filters">
+          <div class="filters-container">
+            <div class="filter-group">
+              <label class="filter-label">
+                <i class="fas fa-vial"></i>
+                Sélectionner les tests
+              </label>
+              <div style="position: relative;">
+                <select id="testFilter" class="modern-select" multiple>
+                  {% for nom_test in data.keys() %}
+                    <option value="{{ nom_test }}">{{ nom_test }}</option>
+                  {% endfor %}
+                </select>
+                 <div class="filter-hint">
+                <i class="fas fa-info-circle"></i>
+                Maintenez Ctrl (Cmd sur Mac) pour sélectionner plusieurs tests
+               </div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">
+                <i class="fas fa-ruler"></i>
+                Sélectionner les mesures
+              </label>
+              <div style="position: relative;">
+                <select id="measureFilter" class="modern-select" multiple>  
+                  {% set all_measures = [] %}
+                  {% for test, contenu_test in data.items() %}
+                    {% set is_direct_measures = contenu_test.values() | selectattr('valeur', 'defined') | list | length > 0 %}
+                    {% if is_direct_measures %}
+                      {% for mesure in contenu_test.keys() %}
+                        {% if mesure not in all_measures %}
+                          {% set _ = all_measures.append(mesure) %}
+                        {% endif %}
+                      {% endfor %}
+                    {% else %}
+                      {% for sous_test, mesures in contenu_test.items() %}
+                        {% for mesure in mesures.keys() %}
+                          {% if mesure not in all_measures %}
+                            {% set _ = all_measures.append(mesure) %}
+                          {% endif %}
+                        {% endfor %}
+                      {% endfor %}
+                    {% endif %}
+                  {% endfor %}
+                  {% for mesure in all_measures %}
+                    <option value="{{ mesure }}">{{ mesure }}</option>
+                  {% endfor %}
+                </select>
+                <div class="filter-hint">
+                <i class="fas fa-filter"></i>
+                Filtrez les résultats par type de mesure
+              </div>
+             </div>
+            
+           </div>
+          </div>
+        </div>
+
+      <div class="filter-buttons">
+  <button class="btn-filter" onclick="filterMesuresParEtat('Donnees manquantes')">
+    <i class="fas fa-exclamation-triangle" style="margin-right: 5px;"></i>
+    Donnée manquante
+  </button>
+  <button class="btn-filter" onclick="filterMesuresParEtat('Not ok')">
+    <i class="fas fa-times-circle" style="margin-right: 5px;"></i>
+    Not OK
+  </button>
+  <button class="btn-filter" onclick="filterMesuresParEtat('ok')">
+    <i class="fas fa-check-circle" style="margin-right: 5px;"></i>
+    OK
+  </button>
+  <button class="btn-filter" onclick="filterMesuresParEtat('mesure non mappee')">
+    <i class="fas fa-question-circle" style="margin-right: 5px;"></i>
+    Mesure non mappée
+  </button>
+  <button class="btn-filter" onclick="filterMesuresParEtat('mesure manquante du dictionnaire')">
+    <i class="fas fa-book" style="margin-right: 5px;"></i>
+    Mesure manquante du dictionnaire
+  </button>
+  <button class="btn-filter" onclick="filterMesuresParEtat('test manquant du dictionnaire')">
+    <i class="fas fa-book-open" style="margin-right: 5px;"></i>
+    Test manquant du dictionnaire
+  </button>
+  <button class="btn-filter" onclick="filterMesuresParEtat('test non mappe')">
+    <i class="fas fa-unlink" style="margin-right: 5px;"></i>
+    Test non mappé
+  </button>
+  <button class="btn-filter" onclick="filterMesuresParEtat('test reel non trouvee')">
+    <i class="fas fa-search" style="margin-right: 5px;"></i>
+    Test réel non trouvé
+  </button>
+  <button class="btn-filter" onclick="filterMesuresParEtat('mesure reelle non trouvee')">
+    <i class="fas fa-search-minus" style="margin-right: 5px;"></i>
+    Mesure réelle non trouvée
+  </button>
+  <button class="btn-filter active" onclick="filterMesuresParEtat('all')">
+    <i class="fas fa-eye" style="margin-right: 5px;"></i>
+    Tout afficher
+  </button>
+</div>
+
+
+        <div id="chart-container" style="margin-top: 20px; text-align:center;">
+            <p style="color: #666;">Cliquez sur une mesure pour voir sa courbe gaussienne</p>
+        </div>
+        <div class="table-container">
+          <table class="modern-table" id="results-table">
+            <thead>
+              <tr>
+                <th style="width: 35%;">Test / Mesure</th>
+                <th style="width: 12%;">Valeur</th>
+                <th style="width: 10%;">Min Attendu</th>
+                <th style="width: 8%;">Min</th>
+                <th style="width: 10%;">Max Attendu</th>
+                <th style="width: 8%;">Max</th>
+                <th style="width: 8%;">Unité</th>
+                <th style="width: 9%;">Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for test, contenu_test in data.items() %}
+                <tr class="test-header-row" data-test-name="{{ test }}">
+                  <td colspan="8">
+                    {{ test }}
+                    {% if 'test non mappe' in (contenu_test.values() | first).statut|string|lower
+                          or 'test manquant du dictionnaire' in (contenu_test.values() | first).statut|string|lower %}
+                      <button type="button" class="btn-add-synonym" onclick="toggleForm('{{ test }}')">
+                        <i class="fas fa-plus"></i>
+                        Ajouter
+                      </button>
+                    {% endif %}
+                  </td>
+                </tr>
+                <tr id="form-{{ test }}" style="display:none;">
+                  <td colspan="8" style="padding: 0;">
+                    <div class="test-form-container">
+                      <div style="margin-bottom: 15px;">
+                        <strong style="color: #856404; display: flex; align-items: center;">
+                          <i class="fas fa-plus-circle" style="margin-right: 8px;"></i>
+                          Ajouter test et synonymes
+                        </strong>
+                      </div>
+
+                      <div style="margin-bottom: 15px;">
+                        <label for="standard-{{ test }}">Nom standardisé du test :</label>
+                        <input type="text" id="standard-{{ test }}" placeholder="Entrez le nom standardisé du test">
+                      </div>
+
+                      <div style="margin-bottom: 15px;">
+                        <strong style="color: #495057; margin-bottom: 10px; display: block;">Synonymes des mesures :</strong>
+                        {% for mesure, details in contenu_test.items() %}
+                          <div style="margin-bottom: 10px;">
+                            <label for="syn-{{ test }}-{{ mesure }}">{{ mesure }} :</label>
+                            <input type="text" id="syn-{{ test }}-{{ mesure }}" placeholder="Synonyme de la mesure">
+                          </div>
+                        {% endfor %}
+                      </div>
+
+                      <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="btn-primary" onclick="ajouterTestEtSynonymes('{{ test }}')">
+                          <i class="fas fa-save" style="margin-right: 5px;"></i>
+                          Confirmer
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="sortirForm('{{ test }}')">
+                          <i class="fas fa-times" style="margin-right: 5px;"></i>
+                          sortir
+                        </button>
+                        <span id="msg-{{ test }}" class="msg"></span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                   {% set is_direct_measures = contenu_test.values() | selectattr('valeur', 'defined') | list | length > 0 %}
+                  {% if is_direct_measures %}
+                                      
+                    {% for mesure, details in contenu_test.items() %}
+                      <tr class="measure-row clickable-measure" data-test-name="{{ test }}" {% if sous_test is defined %}data-subtest="{{ sous_test }}"{% endif %} data-measure="{{ mesure }}">
+                        <td style="padding-left: 40px;">
+                          {{ mesure }}
+                          {% if details.statut is defined %}
+                            {% set statut_lower = details.statut|string|lower %}
+                            {% if "mesure non mappee" in statut_lower or "mesure manquante du dictionnaire" in statut_lower %}
+                              <button type="button" class="btn-add-synonym" onclick="afficherForm('{{ test }}-{{ mesure }}')">
+                                <i class="fas fa-plus"></i>
+                                Ajouter synonyme
+                              </button>
+
+                              <div id="form-{{ test }}-{{ mesure }}" class="form-synonyme" style="display:none;">
+                                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                                  <input type="text" id="input-{{ test }}-{{ mesure }}" placeholder="Ajouter un synonyme..." />
+                                  <button class="btn-primary" onclick="ajouterSynonymeMesure('{{ test }}','{{ mesure }}')">
+                                    <i class="fas fa-save" style="margin-right: 5px;"></i>
+                                    Enregistrer
+                                  </button>
+                                  <button class="btn-secondary" onclick="sortirForm('{{ test }}-{{ mesure }}')">
+                                    <i class="fas fa-times" style="margin-right: 5px;"></i>
+                                    sortir
+                                  </button>
+                                </div>
+                              </div>
+                            {% endif %}
+                          {% endif %}
+                        </td>
+                        <td class="value-cell">{{ details.valeur if details.valeur is not none else '-' }}</td>
+                        <td>{{ details['min attendu'] if 'min attendu' in details else '-' }}</td>
+                        <td>{{ details.min if 'min' in details else '-' }}</td>
+                        <td>{{ details['max attendu'] if 'max attendu' in details else '-' }}</td>
+                        <td>{{ details.max if 'max' in details else '-' }}</td>
+                        <td class="unit-text">{{ details.unit if 'unit' in details else '-' }}</td>
+                        <td>
+                          <span class="status-badge
+                            {% if details.statut == 'ok' %}status-ok
+                            {% elif 'manquante' in (details.statut|string).lower() or 'non trouvee' in (details.statut|string).lower() %}status-warning
+                            {% else %}status-error
+                            {% endif %}">
+                            {{ details.statut }}
+                          </span>
+                        </td>
+                      </tr>
+                    {% endfor %}
+
+
+
+               
+                    {% else %}
+                      {% for sous_test, mesures in contenu_test.items() %}
+                        <tr class="subtest-row" data-test-name="{{ test }}" data-subtest="{{ sous_test }}">
+                          <td style="padding-left: 20px;">{{ sous_test }}</td>
+                          <td colspan="7"></td>
+                        </tr>
+                        {% for mesure, details in mesures.items() %}
+                          <tr class="measure-row clickable-measure" data-test-name="{{ test }}" {% if sous_test is defined %}data-subtest="{{ sous_test }}"{% endif %} data-measure="{{ mesure }}">
+                            <td style="padding-left: 40px;">
+                              {{ mesure }}
+                              {% if details.statut is defined %}
+                                {% set statut_lower = details.statut|string|lower %}
+                                {% if "mesure non mappee" in statut_lower or "mesure manquante du dictionnaire" in statut_lower %}
+                                  <button type="button" class="btn-add-synonym" onclick="afficherForm('{{ test }}-{{ mesure }}')">
+                                    <i class="fas fa-plus"></i>
+                                    Ajouter synonyme
+                                  </button>
+
+                                  <div id="form-{{ test }}-{{ mesure }}" class="form-synonyme" style="display:none;">
+                                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                                      <input type="text" id="input-{{ test }}-{{ mesure }}" placeholder="Ajouter un synonyme..." />
+                                      <button class="btn-primary" onclick="ajouterSynonymeMesure('{{ test }}','{{ mesure }}')">
+                                        <i class="fas fa-save" style="margin-right: 5px;"></i>
+                                        Enregistrer
+                                      </button>
+                                      <button class="btn-secondary" onclick="sortirForm('{{ test }}-{{ mesure }}')">
+                                        <i class="fas fa-times" style="margin-right: 5px;"></i>
+                                        sortir
+                                      </button>
+                                    </div>
+                                  </div>
+                                {% endif %}
+                              {% endif %}
+                            </td>
+                            <td class="value-cell">{{ details.valeur if details.valeur is not none else '-' }}</td>
+                            <td>{{ details['min attendu'] if 'min attendu' in details else '-' }}</td>
+                            <td>{{ details.min if 'min' in details else '-' }}</td>
+                            <td>{{ details['max attendu'] if 'max attendu' in details else '-' }}</td>
+                            <td>{{ details.max if 'max' in details else '-' }}</td>
+                            <td class="unit-text">{{ details.unit if 'unit' in details else '-' }}</td>
+                            <td>
+                              <span class="status-badge
+                                {% if details.statut == 'ok' %}status-ok
+                                {% elif 'manquante' in (details.statut|string).lower() or 'non trouvee' in (details.statut|string).lower() %}status-warning
+                                {% else %}status-error
+                                {% endif %}">
+                                {{ details.statut }}
+                              </span>
+                            </td>
+                          </tr>
+                        {% endfor %}
+                      {% endfor %}
+                    {% endif %}
+
+                
+              {% endfor %}
+
+            </tbody>
+          </table>
+          <div id="chart-container" style="margin-top:20px; text-align:center;"></div>
+          <div style="margin-top: 10px; text-align: right;">
+              <button id="export-btn" class="btn-primary">
+                  <i class="fas fa-file-excel" style="margin-right:5px;"></i>
+                  Exporter le tableau affiché
+              </button>
+          </div>
+
+        </div>
+      </div>
+      {% endif %}
+    </form>
+
+    <!-- Informations -->
+    <div class="info-card fade-in-up delay-3">
+      <div class="info-title">
+        <i class="fas fa-info-circle" style="color: #1976d2; margin-right: 8px;"></i>
+        Formats supportés :
+      </div>
+      <ul class="info-list">
+        <li><i class="fas fa-file-excel" style="color: #217346; margin-right: 8px;"></i>Fichiers Excel (.xlsx, .xls)</li>
+        <li><i class="fas fa-weight-hanging" style="color: #ffc107; margin-right: 8px;"></i>Taille maximale recommandée : 10 MB</li>
+        <li><i class="fas fa-clock" style="color: #17a2b8; margin-right: 8px;"></i>L'analyse peut prendre quelques minutes selon la taille des fichiers</li>
+      </ul>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      © 2024 Sagecom - Système d'analyse automatique des tests
+    </div>
+  </div>
+  <!-- Script JavaScript modifié -->
+  <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+  <script >
+  document.addEventListener("DOMContentLoaded", function () {
+
+      // ======= Upload fichiers =======
+      ['cahier-input', 'mesures-input'].forEach(id => {
+          const input = document.getElementById(id);
+          if (input) {
+              input.addEventListener('change', function(e) {
+                  const fileName = e.target.files[0]?.name || '';
+                  if(fileName){
+                      const zone = e.target.parentElement;
+                      zone.querySelector('.upload-text').textContent = `Fichier sélectionné : ${fileName}`;
+                      zone.style.borderColor = '#28a745';
+                      zone.style.background = '#f8fff9';
+                  }
+              });
+          }
+      });
+
+      // ======= Animation au scroll des résultats =======
+      if (document.getElementById('results-section')) {
+          const observer = new IntersectionObserver(entries => {
+              entries.forEach(entry => {
+                  if(entry.isIntersecting){
+                      entry.target.style.opacity = '1';
+                      entry.target.style.transform = 'translateY(0)';
+                  }
+              });
+          });
+          document.querySelectorAll('.measure-row').forEach(row => {
+              row.style.opacity = '0';
+              row.style.transform = 'translateY(20px)';
+              row.style.transition = 'all 0.3s ease';
+              observer.observe(row);
+          });
+      }
+
+      // ======= Filtres par test et mesure =======
+      const testFilter = document.getElementById('testFilter');
+      const measureFilter = document.getElementById('measureFilter');
+
+      function filterRows() {
+          if (!testFilter || !measureFilter) return;
+          const selectedTests = Array.from(testFilter.selectedOptions).map(o => o.value);
+          const selectedMeasures = Array.from(measureFilter.selectedOptions).map(o => o.value);
+
+          document.querySelectorAll('.measure-row').forEach(row => {
+              const rowTest = row.dataset.testName;
+              const rowMeasure = row.dataset.measure;
+              const showTest = selectedTests.length === 0 || selectedTests.includes(rowTest);
+              const showMeasure = selectedMeasures.length === 0 || selectedMeasures.includes(rowMeasure);
+              row.style.display = (showTest && showMeasure) ? '' : 'none';
+          });
+
+          document.querySelectorAll('.subtest-row').forEach(sub => {
+              let next = sub.nextElementSibling; let visible = false;
+              while (next && !next.classList.contains('subtest-row') && !next.classList.contains('test-header-row')) {
+                  if (next.classList.contains('measure-row') && next.style.display !== 'none') { visible = true; break; }
+                  next = next.nextElementSibling;
+              }
+              sub.style.display = visible ? '' : 'none';
+          });
+
+          document.querySelectorAll('.test-header-row').forEach(header => {
+              let next = header.nextElementSibling; let visible = false;
+              while (next && !next.classList.contains('test-header-row')) {
+                  if (next.classList.contains('measure-row') && next.style.display !== 'none') { visible = true; break; }
+                  next = next.nextElementSibling;
+              }
+              header.style.display = visible ? '' : 'none';
+          });
+      }
+      if (testFilter) testFilter.addEventListener('change', filterRows);
+      if (measureFilter) measureFilter.addEventListener('change', filterRows);
+
+      // ======= Click sur mesure pour afficher courbe =======
+      document.querySelectorAll(".measure-row").forEach(row => {
+          row.addEventListener("click", function () {
+              const test = this.dataset.testName;
+              const subtest = this.dataset.subtest || "";
+              const mesure = this.dataset.measure;
+              const url = `/courbe_gaussienne?test=${encodeURIComponent(test)}&subtest=${encodeURIComponent(subtest)}&mesure=${encodeURIComponent(mesure)}`;
+
+              fetch(url)
+              .then(response => {
+                  const contentType = response.headers.get("content-type");
+                  if (contentType && contentType.indexOf("application/json") !== -1) {
+                      return response.json().then(data => {
+                          if (data.error) {
+                              document.getElementById("chart-container").innerHTML = `<p style="color:red;">${data.error}</p>`;
+                              return Promise.reject(new Error(data.error));
+                          }
+                      });
+                  } else if (contentType && contentType.indexOf("image") !== -1) {
+                      return response.blob().then(blob => {
+                          const imgURL = URL.createObjectURL(blob);
+                          document.getElementById("chart-container").innerHTML = `<img src="${imgURL}" alt="Courbe Gaussienne" style="max-width:90%; border:1px solid #ccc; border-radius:8px;">`;
+                      });
+                  } else throw new Error("Type de réponse inattendu");
+              })
+              .catch(err => {
+                  document.getElementById("chart-container").innerHTML = `<p style="color:red;">${err.message}</p>`;
+              });
+          });
+      });
+
+      // ======= Fonctions formulaires =======
+      window.toggleForm = function(test) {
+          const formRow = document.getElementById(`form-${test}`);
+          if (formRow) formRow.style.display = formRow.style.display === "none" ? "" : "none";
+      }
+
+      window.afficherForm = function(id) {
+          const formDiv = document.getElementById(`form-${id}`);
+          if (formDiv) formDiv.style.display = "block";
+      }
+
+      // ======= MODIFICATION: sortirForm sans reload =======
+      window.sortirForm = function(test) {
+          const form = document.getElementById(`form-${test}`);
+          if (form) {
+              form.style.display = "none";
+              // Réinitialiser les champs du formulaire au lieu de recharger
+              const inputs = form.querySelectorAll('input[type="text"]');
+              inputs.forEach(input => input.value = '');
+          }
+      }
+
+      // ======= SUPPRIMÉ: Restauration position scroll automatique =======
+      // Suppression du code de restauration automatique qui cause les problèmes
+
+      // ======= Gestion filtres par état =======
+      function normalizeText(str){ return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
+      function setActiveFilterButton(activeButton){
+          document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
+          if (activeButton) activeButton.classList.add('active');
+      }
+
+      window.filterMesuresParEtat = function(state) {
+          const activeButton = event.target;
+          setActiveFilterButton(activeButton);
+          const rows = document.querySelectorAll("#results-table tbody tr.measure-row, #results-table tbody tr.subtest-row, #results-table tbody tr.test-header-row");
+          rows.forEach(row => {
+              if (row.classList.contains("measure-row")) {
+                  const statut = row.querySelector(".status-badge")?.textContent || "";
+                  if (state === "all" || normalizeText(statut).includes(normalizeText(state))) {
+                      row.style.display = "";
+                      const testName = row.dataset.testName;
+                      const subTestName = row.dataset.subtest;
+                      const headerRow = document.querySelector(`#results-table tbody tr.test-header-row[data-test-name='${testName}']`);
+                      if(headerRow) headerRow.style.display = "";
+                      if(subTestName){
+                          const subRow = document.querySelector(`#results-table tbody tr.subtest-row[data-test-name='${testName}'][data-subtest='${subTestName}']`);
+                          if(subRow) subRow.style.display = "";
+                      }
+                  } else row.style.display = "none";
+              } else row.style.display = "none";
+          });
+      }
+
+      // ======= Message flash =======
+      window.showMessage = function(elementId, message, type='success'){
+          const msgElement = document.getElementById(elementId);
+          if(msgElement){
+              msgElement.textContent = message;
+              msgElement.className = `msg ${type}`;
+              msgElement.classList.add('show');
+              setTimeout(()=>{ msgElement.classList.remove('show'); }, 3000);
+          }
+      }
+
+      // ======= Ajouter test et synonymes =======
+      window.ajouterTestEtSynonymes = async function(test){
+          const nomStandardInput = document.getElementById(`standard-${test}`);
+          if (!nomStandardInput) { 
+              alert("Élément introuvable"); 
+              return; 
+          }
+          
+          const nomStandard = nomStandardInput.value.trim();
+          if(!nomStandard){ alert("Veuillez saisir le nom standardisé du test."); return; }
+          
+          const mesuresInputs = document.querySelectorAll(`[id^="syn-${test}-"]`);
+          const mesuresSynonymes = {};
+          mesuresInputs.forEach(input => { 
+              mesuresSynonymes[input.id.replace(`syn-${test}-`,'')] = input.value.trim() || ""; 
+          });
+
+          try{
+              let response = await fetch("/add_test", {
+                  method:"POST", headers:{"Content-Type":"application/json"},
+                  body: JSON.stringify({nom_brut:test, nom_standardise:nomStandard})
+              });
+              let data = await response.json();
+              if(data.status!=="success") throw new Error(data.message || "Erreur ajout test");
+
+              response = await fetch("/add_test_and_synonyms", {
+                  method:"POST", headers:{"Content-Type":"application/json"},
+                  body: JSON.stringify({test_standardise:nomStandard, mesures_synonymes:mesuresSynonymes})
+              });
+              data = await response.json();
+              if(data.status!=="success") throw new Error(data.message || "Erreur ajout mesures");
+              
+              // Réinitialiser les champs au lieu de recharger
+              nomStandardInput.value = '';
+              mesuresInputs.forEach(input => input.value = '');
+              
+              showMessage(`msg-${test}`,'Test ajouté avec succès!','success');
+          }catch(err){ alert("Erreur : "+err.message); }
+      }
+
+      window.ajouterSynonymeMesure = async function(testBrut, mesure){
+          const input = document.getElementById(`input-${testBrut}-${mesure}`);
+          if (!input) { 
+              alert("Élément introuvable"); 
+              return; 
+          }
+          
+          const synonyme = input.value.trim();
+          if(!synonyme){ alert("Veuillez saisir un synonyme"); return; }
+          
+          try{
+              const response = await fetch("/add_measure_synonym", {
+                  method:"POST",
+                  headers:{"Content-Type":"application/json"},
+                  body: JSON.stringify({test_brut:testBrut, mesure:mesure, synonyme:synonyme})
+              });
+              const data = await response.json();
+              if(data.status!=="success") throw new Error(data.message);
+              showMessage(`msg-${mesure}`,'Mesure ajoutée avec succès!','success');
+              input.value = "";
+          }catch(err){ alert("Erreur : "+err.message); }
+      }
+
+      // ======= NOUVEAU: Sauvegarde des résultats sans affecter l'URL =======
+      document.getElementById("save-results-btn")?.addEventListener("click", async function(e){
+          // Empêcher tout comportement par défaut
+          e.preventDefault();
+          e.stopPropagation();
+          
+          try {
+              const workbook = new ExcelJS.Workbook();
+              const worksheet = workbook.addWorksheet('Résultats');
+              
+              // Configuration des colonnes
+              worksheet.columns = [
+                  { header: 'Test / Mesure', key: 'test', width: 50 },
+                  { header: 'Valeur', key: 'valeur', width: 15 },
+                  { header: 'Min Attendu', key: 'min_attendu', width: 15 },
+                  { header: 'Min', key: 'min', width: 10 },
+                  { header: 'Max Attendu', key: 'max_attendu', width: 15 },
+                  { header: 'Max', key: 'max', width: 10 },
+                  { header: 'Unité', key: 'unit', width: 12 },
+                  { header: 'Statut', key: 'statut', width: 25 }
+              ];
+
+              // Style des en-têtes
+              worksheet.getRow(1).eachCell(cell => {
+                  cell.font = { bold: true };
+                  cell.alignment = { vertical: 'middle', horizontal: 'center' };
+                  cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'D9D9D9' } };
+                  cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+              });
+
+              // Récupération des données visibles uniquement
+              const table = document.getElementById('results-table');
+              if (!table) {
+                  alert("Tableau non trouvé");
+                  return;
+              }
+
+              let hasData = false;
+              table.querySelectorAll('tbody tr').forEach(tr => {
+                  if (tr.style.display === 'none') return; // Ignorer les lignes masquées
+                  
+                  const tds = Array.from(tr.children);
+                  const rowValues = tds.map(td => td.textContent.trim());
+                  const row = worksheet.addRow(rowValues);
+                  hasData = true;
+
+                  // Styles selon le type de ligne
+                  if (tr.classList.contains('test-header-row')) {
+                      row.eachCell(c => {
+                          c.font = { bold: true };
+                          c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF2CC' } };
+                      });
+                  } else if (tr.classList.contains('subtest-row')) {
+                      row.eachCell(c => {
+                          c.font = { italic: true };
+                          c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FCE4D6' } };
+                      });
+                  } else if (tr.classList.contains('measure-row')) {
+                      const statut = tds[7]?.textContent.toLowerCase() || '';
+                      let color = 'FFFFFF';
+                      if (statut.includes('ok')) color = 'C6EFCE';
+                      else if (statut.includes('not ok')) color = 'FFC7CE';
+                      else if (statut.includes('manquante') || statut.includes('non trouvee')) color = 'FFEB9C';
+                      if (tds[7]) row.getCell(8).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: color } };
+                  }
+                  
+                  // Bordures pour toutes les cellules
+                  row.eachCell(c => {
+                      c.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+                  });
+              });
+
+              if (!hasData) {
+                  alert("Aucune donnée visible à exporter");
+                  return;
+              }
+
+              // Génération et téléchargement du fichier
+              const buffer = await workbook.xlsx.writeBuffer();
+              const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+              
+              // Création du lien de téléchargement de manière sécurisée
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.style.display = 'none';
+              a.href = url;
+              a.download = `Resultats_${new Date().toISOString().split('T')[0]}.xlsx`;
+              
+              // Ajout temporaire au DOM pour le téléchargement
+              document.body.appendChild(a);
+              a.click();
+              
+              // Nettoyage
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+              
+              // Message de confirmation discret
+              console.log("Fichier Excel sauvegardé avec succès !");
+              
+          } catch(error) {
+              console.error("Erreur lors de la sauvegarde:", error);
+              alert("Erreur lors de la sauvegarde: " + error.message);
+          }
+          
+          return false; // Assurer qu'aucun refresh ne se produit
+      });
+
+  });
+  </script>
+  
+
+</body>
+</html>
